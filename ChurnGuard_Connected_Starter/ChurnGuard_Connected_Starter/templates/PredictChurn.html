@@ -1,0 +1,703 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Predict Customer Churn — ChurnGuard AI</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="2457d1c4a1b63107===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'navy': '#0F172A',
+        'on-navy': '#FFFFFF',
+        'navy-muted': '#1E293B',
+        'on-navy-muted': '#CBD5E1',
+        'royal': '#1D4ED8',
+        'on-royal': '#FFFFFF',
+        'purple-accent': '#6D28D9',
+        'on-purple-accent': '#FFFFFF',
+        'purple-tint': '#F3EEFF',
+        'on-purple-tint': '#464364',
+        'success': '#15803D',
+        'on-success': '#FFFFFF',
+        'success-container': '#DCFCE7',
+        'on-success-container': '#14532D',
+        'warning': '#C2410C',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FFEDD5',
+        'on-warning-container': '#7C2D12',
+        'light-primary': '#004369',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#005B8D',
+        'light-on-primary-container': '#A1D1FF',
+        'light-secondary': '#5D5B7D',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#DAD6FE',
+        'light-on-secondary-container': '#5E5B7E',
+        'light-tertiary': '#633300',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#844703',
+        'light-on-tertiary-container': '#FFBF8D',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#FAF8FF',
+        'light-on-background': '#191B23',
+        'light-surface': '#FAF8FF',
+        'light-surface-dim': '#D8D9E5',
+        'light-surface-bright': '#FAF8FF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F2F3FE',
+        'light-surface-container': '#ECEDF9',
+        'light-surface-container-high': '#E7E7F3',
+        'light-surface-container-highest': '#E1E2ED',
+        'light-on-surface': '#191B23',
+        'light-surface-variant': '#DDE3EC',
+        'light-on-surface-variant': '#41474F',
+        'light-outline': '#717880',
+        'light-outline-variant': '#C0C7D0',
+        'light-inverse-surface': '#2E3039',
+        'light-inverse-on-surface': '#EFF0FC',
+        'light-inverse-primary': '#95CCFF',
+        'light-shadow': '#000000',
+        'light-scrim': '#000000',
+        'dark-primary': '#95CCFF',
+        'dark-on-primary': '#003352',
+        'dark-primary-container': '#005B8D',
+        'dark-on-primary-container': '#A1D1FF',
+        'dark-secondary': '#C6C2EA',
+        'dark-on-secondary': '#2F2D4C',
+        'dark-secondary-container': '#4A4869',
+        'dark-on-secondary-container': '#BCB8DF',
+        'dark-tertiary': '#FFB77C',
+        'dark-on-tertiary': '#4D2600',
+        'dark-tertiary-container': '#844703',
+        'dark-on-tertiary-container': '#FFBF8D',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#11131B',
+        'dark-on-background': '#E1E2ED',
+        'dark-surface': '#11131B',
+        'dark-surface-dim': '#11131B',
+        'dark-surface-bright': '#363942',
+        'dark-surface-container-lowest': '#0B0E16',
+        'dark-surface-container-low': '#191B23',
+        'dark-surface-container': '#1D1F28',
+        'dark-surface-container-high': '#272A32',
+        'dark-surface-container-highest': '#32343D',
+        'dark-on-surface': '#E1E2ED',
+        'dark-surface-variant': '#41474F',
+        'dark-on-surface-variant': '#C0C7D0',
+        'dark-outline': '#8B919A',
+        'dark-outline-variant': '#41474F',
+        'dark-inverse-surface': '#E1E2ED',
+        'dark-inverse-on-surface': '#2E3039',
+        'dark-inverse-primary': '#156395',
+        'dark-shadow': '#000000',
+        'dark-scrim': '#000000',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '16px',
+        'lg': '24px',
+        'xl': '32px',
+        '2xl': '48px',
+      },
+      fontFamily: {
+        'display': ['"Mulish"', 'sans-serif'],
+        'headline': ['"Mulish"', 'sans-serif'],
+        'title': ['"Encode Sans"', 'sans-serif'],
+        'body': ['"Encode Sans"', 'sans-serif'],
+        'label': ['"Encode Sans"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '48px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['30px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.15px', fontWeight: '700' }],
+        'headline-sm': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '600' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '200ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Encode+Sans:wght@400;500;600;700&amp;family=Mulish:wght@600;700;800&amp;family=Source+Code+Pro:wght@500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-[1024px] flex flex-col lg:flex-row" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Mobile / Tablet Header -->
+    <header class="lg:hidden bg-navy text-on-navy px-md py-3 flex items-center justify-between border-b border-navy-muted sticky top-0 z-30">
+      <div class="flex items-center gap-sm">
+        <div class="w-8 h-8 rounded bg-royal text-on-royal flex items-center justify-center">
+          <span class="material-symbols-outlined text-[20px]">shield_person</span>
+        </div>
+        <span class="font-headline text-headline-sm text-on-navy" data-design-text-token="headline-sm">ChurnGuard AI</span>
+      </div>
+      <button type="button" id="mobile-menu-btn" aria-label="Toggle navigation" class="w-10 h-10 rounded bg-navy-muted text-on-navy flex items-center justify-center">
+        <span class="material-symbols-outlined text-[22px]">menu</span>
+      </button>
+    </header>
+
+    <!-- Fixed Left Sidebar -->
+    <aside id="sidebar" class="hidden lg:flex w-full lg:w-[260px] shrink-0 bg-navy text-on-navy min-h-[1024px] flex-col justify-between border-r border-navy-muted z-20" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div class="p-lg flex flex-col gap-xl">
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-md bg-royal text-on-royal flex items-center justify-center shrink-0 shadow-sm">
+            <span class="material-symbols-outlined text-[24px]">shield_person</span>
+          </div>
+          <div class="flex flex-col">
+            <span class="font-headline text-headline-sm text-on-navy leading-tight" data-design-text-token="headline-sm">ChurnGuard AI</span>
+            <span class="font-body text-body-sm text-on-navy-muted" data-design-text-token="body-sm">Churn Prediction</span>
+          </div>
+        </div>
+
+        <nav aria-label="Main navigation" class="flex flex-col gap-xs">
+          <a href="/" class="flex items-center gap-3 px-3 py-2.5 rounded text-on-navy-muted hover:bg-navy-muted hover:text-on-navy font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]">dashboard</span>
+            <span data-design-text-token="label-lg">Dashboard</span>
+          </a>
+          <a href="/predict" class="flex items-center gap-3 px-3 py-2.5 rounded bg-royal text-on-royal font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" style="font-variation-settings: &#39;FILL&#39; 1;">online_prediction</span>
+            <span data-design-text-token="label-lg">Predict Churn</span>
+          </a>
+          <a href="/analytics" class="flex items-center gap-3 px-3 py-2.5 rounded text-on-navy-muted hover:bg-navy-muted hover:text-on-navy font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]">bar_chart</span>
+            <span data-design-text-token="label-lg">Customer Analytics</span>
+          </a>
+          <a href="/history" class="flex items-center gap-3 px-3 py-2.5 rounded text-on-navy-muted hover:bg-navy-muted hover:text-on-navy font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]">history</span>
+            <span data-design-text-token="label-lg">Prediction History</span>
+          </a>
+          <a href="/model" class="flex items-center gap-3 px-3 py-2.5 rounded text-on-navy-muted hover:bg-navy-muted hover:text-on-navy font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]">neurology</span>
+            <span data-design-text-token="label-lg">Model Information</span>
+          </a>
+          <a href="/settings" class="flex items-center gap-3 px-3 py-2.5 rounded text-on-navy-muted hover:bg-navy-muted hover:text-on-navy font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]">settings</span>
+            <span data-design-text-token="label-lg">Settings</span>
+          </a>
+        </nav>
+      </div>
+
+      <div class="p-lg border-t border-navy-muted">
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-full bg-purple-accent text-on-purple-accent flex items-center justify-center shrink-0 font-label text-label-md">
+            <span data-design-text-token="label-md">MA</span>
+          </div>
+          <div class="flex flex-col min-w-0">
+            <span class="font-label text-label-lg text-on-navy" data-design-text-token="label-lg">ML Administrator</span>
+            <span class="font-body text-body-sm text-on-navy-muted" data-design-text-token="body-sm">Retention Ops</span>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Workspace -->
+    <main class="flex-1 min-w-0 p-md sm:p-lg lg:p-xl">
+      <div class="max-w-[1280px] mx-auto flex flex-col gap-lg">
+
+        <!-- Page Header -->
+        <header class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-md">
+          <div class="flex flex-col gap-xs">
+            <h1 class="font-headline text-headline-lg text-light-on-surface text-balance" data-design-text-token="headline-lg">Predict Customer Churn</h1>
+            <p class="font-body text-body-md text-light-on-surface-variant text-pretty" data-design-text-token="body-md">Enter customer information to estimate the likelihood of churn.</p>
+          </div>
+          <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-purple-tint text-on-purple-tint font-label text-label-md self-start sm:self-auto" data-design-text-token="label-md">
+            <span class="material-symbols-outlined text-[16px]">tune</span>
+            Decision Threshold: 0.56
+          </span>
+        </header>
+
+        <!-- Form + Results Split Layout -->
+        <div class="grid grid-cols-1 xl:grid-cols-12 gap-lg items-start">
+
+          <!-- Customer Input Form (4 Sections) -->
+          <form id="churn-form" class="xl:col-span-7 flex flex-col gap-lg">
+
+            <!-- Section A: Personal Information -->
+            <section class="bg-light-surface-container-lowest rounded-md border border-light-outline-variant/60 p-lg shadow-sm flex flex-col gap-md">
+              <header class="flex items-center gap-sm pb-sm border-b border-light-outline-variant/40">
+                <span class="material-symbols-outlined text-light-primary text-[20px]">person</span>
+                <h2 class="font-headline text-headline-sm text-light-on-surface" data-design-text-token="headline-sm">A. Personal Information</h2>
+              </header>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-md">
+                <label data-component-id="select-native" data-component-type="select" data-component-variant="native" class="flex flex-col gap-xs">
+                  <span class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">Gender</span>
+                  <select name="gender" class="w-full rounded border border-light-outline-variant bg-light-surface-container-lowest px-3 py-2.5 font-body text-body-md text-light-on-surface focus:border-light-primary focus:ring-2 focus:ring-light-primary/20 focus:outline-none">
+                    <option value="" selected disabled>Select Gender</option>
+                    <option value="Male">Male</option>
+                    <option value="Female">Female</option>
+                  </select>
+                </label>
+
+                <label data-component-id="select-native" data-component-type="select" data-component-variant="native" class="flex flex-col gap-xs">
+                  <span class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">Senior Citizen</span>
+                  <select name="seniorCitizen" class="w-full rounded border border-light-outline-variant bg-light-surface-container-lowest px-3 py-2.5 font-body text-body-md text-light-on-surface focus:border-light-primary focus:ring-2 focus:ring-light-primary/20 focus:outline-none">
+                    <option value="" selected disabled>Select Senior Citizen</option>
+                    <option value="No">No</option>
+                    <option value="Yes">Yes</option>
+                  </select>
+                </label>
+
+                <label data-component-id="select-native" data-component-type="select" data-component-variant="native" class="flex flex-col gap-xs">
+                  <span class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">Partner</span>
+                  <select name="partner" class="w-full rounded border border-light-outline-variant bg-light-surface-container-lowest px-3 py-2.5 font-body text-body-md text-light-on-surface focus:border-light-primary focus:ring-2 focus:ring-light-primary/20 focus:outline-none">
+                    <option value="" selected disabled>Select Partner</option>
+                    <option value="Yes">Yes</option>
+                    <option value="No">No</option>
+                  </select>
+                </label>
+
+                <label data-component-id="select-native" data-component-type="select" data-component-variant="native" class="flex flex-col gap-xs">
+                  <span class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">Dependents</span>
+                  <select name="dependents" class="w-full rounded border border-light-outline-variant bg-light-surface-container-lowest px-3 py-2.5 font-body text-body-md text-light-on-surface focus:border-light-primary focus:ring-2 focus:ring-light-primary/20 focus:outline-none">
+                    <option value="" selected disabled>Select Dependents</option>
+                    <option value="Yes">Yes</option>
+                    <option value="No">No</option>
+                  </select>
+                </label>
+              </div>
+            </section>
+
+            <!-- Section B: Service Information -->
+            <section class="bg-light-surface-container-lowest rounded-md border border-light-outline-variant/60 p-lg shadow-sm flex flex-col gap-md">
+              <header class="flex items-center gap-sm pb-sm border-b border-light-outline-variant/40">
+                <span class="material-symbols-outlined text-light-primary text-[20px]">router</span>
+                <h2 class="font-headline text-headline-sm text-light-on-surface" data-design-text-token="headline-sm">B. Service Information</h2>
+              </header>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-md">
+                <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-xs">
+                  <span class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">Tenure (months)</span>
+                  <input type="number" name="tenure" min="0" max="72" placeholder="Enter tenure" class="w-full rounded border border-light-outline-variant bg-light-surface-container-lowest px-3 py-2.5 font-body text-body-md text-light-on-surface tabular-nums focus:border-light-primary focus:ring-2 focus:ring-light-primary/20 focus:outline-none">
+                </label>
+
+                <label data-component-id="select-native" data-component-type="select" data-component-variant="native" class="flex flex-col gap-xs">
+                  <span class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">Phone Service</span>
+                  <select name="phoneService" class="w-full rounded border border-light-outline-variant bg-light-surface-container-lowest px-3 py-2.5 font-body text-body-md text-light-on-surface focus:border-light-primary focus:ring-2 focus:ring-light-primary/20 focus:outline-none">
+                    <option value="" selected disabled>Select Phone Service</option>
+                    <option value="Yes">Yes</option>
+                    <option value="No">No</option>
+                  </select>
+                </label>
+
+                <label data-component-id="select-native" data-component-type="select" data-component-variant="native" class="flex flex-col gap-xs">
+                  <span class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">Multiple Lines</span>
+                  <select name="multipleLines" class="w-full rounded border border-light-outline-variant bg-light-surface-container-lowest px-3 py-2.5 font-body text-body-md text-light-on-surface focus:border-light-primary focus:ring-2 focus:ring-light-primary/20 focus:outline-none">
+                    <option value="" selected disabled>Select Multiple Lines</option>
+                    <option value="Yes">Yes</option>
+                    <option value="No">No</option>
+                    <option value="No phone service">No phone service</option>
+                  </select>
+                </label>
+
+                <label data-component-id="select-native" data-component-type="select" data-component-variant="native" class="flex flex-col gap-xs">
+                  <span class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">Internet Service</span>
+                  <select name="internetService" class="w-full rounded border border-light-outline-variant bg-light-surface-container-lowest px-3 py-2.5 font-body text-body-md text-light-on-surface focus:border-light-primary focus:ring-2 focus:ring-light-primary/20 focus:outline-none">
+                    <option value="" selected disabled>Select Internet Service</option>
+                    <option value="DSL">DSL</option>
+                    <option value="Fiber optic">Fiber optic</option>
+                    <option value="No">No</option>
+                  </select>
+                </label>
+
+                <label data-component-id="select-native" data-component-type="select" data-component-variant="native" class="flex flex-col gap-xs">
+                  <span class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">Online Security</span>
+                  <select name="onlineSecurity" class="w-full rounded border border-light-outline-variant bg-light-surface-container-lowest px-3 py-2.5 font-body text-body-md text-light-on-surface focus:border-light-primary focus:ring-2 focus:ring-light-primary/20 focus:outline-none">
+                    <option value="" selected disabled>Select Online Security</option>
+                    <option value="Yes">Yes</option>
+                    <option value="No">No</option>
+                    <option value="No internet service">No internet service</option>
+                  </select>
+                </label>
+
+                <label data-component-id="select-native" data-component-type="select" data-component-variant="native" class="flex flex-col gap-xs">
+                  <span class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">Online Backup</span>
+                  <select name="onlineBackup" class="w-full rounded border border-light-outline-variant bg-light-surface-container-lowest px-3 py-2.5 font-body text-body-md text-light-on-surface focus:border-light-primary focus:ring-2 focus:ring-light-primary/20 focus:outline-none">
+                    <option value="" selected disabled>Select Online Backup</option>
+                    <option value="Yes">Yes</option>
+                    <option value="No">No</option>
+                    <option value="No internet service">No internet service</option>
+                  </select>
+                </label>
+
+                <label data-component-id="select-native" data-component-type="select" data-component-variant="native" class="flex flex-col gap-xs">
+                  <span class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">Device Protection</span>
+                  <select name="deviceProtection" class="w-full rounded border border-light-outline-variant bg-light-surface-container-lowest px-3 py-2.5 font-body text-body-md text-light-on-surface focus:border-light-primary focus:ring-2 focus:ring-light-primary/20 focus:outline-none">
+                    <option value="" selected disabled>Select Device Protection</option>
+                    <option value="Yes">Yes</option>
+                    <option value="No">No</option>
+                    <option value="No internet service">No internet service</option>
+                  </select>
+                </label>
+
+                <label data-component-id="select-native" data-component-type="select" data-component-variant="native" class="flex flex-col gap-xs">
+                  <span class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">Tech Support</span>
+                  <select name="techSupport" class="w-full rounded border border-light-outline-variant bg-light-surface-container-lowest px-3 py-2.5 font-body text-body-md text-light-on-surface focus:border-light-primary focus:ring-2 focus:ring-light-primary/20 focus:outline-none">
+                    <option value="" selected disabled>Select Tech Support</option>
+                    <option value="Yes">Yes</option>
+                    <option value="No">No</option>
+                    <option value="No internet service">No internet service</option>
+                  </select>
+                </label>
+
+                <label data-component-id="select-native" data-component-type="select" data-component-variant="native" class="flex flex-col gap-xs">
+                  <span class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">Streaming TV</span>
+                  <select name="streamingTV" class="w-full rounded border border-light-outline-variant bg-light-surface-container-lowest px-3 py-2.5 font-body text-body-md text-light-on-surface focus:border-light-primary focus:ring-2 focus:ring-light-primary/20 focus:outline-none">
+                    <option value="" selected disabled>Select Streaming TV</option>
+                    <option value="Yes">Yes</option>
+                    <option value="No">No</option>
+                    <option value="No internet service">No internet service</option>
+                  </select>
+                </label>
+
+                <label data-component-id="select-native" data-component-type="select" data-component-variant="native" class="flex flex-col gap-xs">
+                  <span class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">Streaming Movies</span>
+                  <select name="streamingMovies" class="w-full rounded border border-light-outline-variant bg-light-surface-container-lowest px-3 py-2.5 font-body text-body-md text-light-on-surface focus:border-light-primary focus:ring-2 focus:ring-light-primary/20 focus:outline-none">
+                    <option value="" selected disabled>Select Streaming Movies</option>
+                    <option value="Yes">Yes</option>
+                    <option value="No">No</option>
+                    <option value="No internet service">No internet service</option>
+                  </select>
+                </label>
+              </div>
+            </section>
+
+            <!-- Section C: Contract Information -->
+            <section class="bg-light-surface-container-lowest rounded-md border border-light-outline-variant/60 p-lg shadow-sm flex flex-col gap-md">
+              <header class="flex items-center gap-sm pb-sm border-b border-light-outline-variant/40">
+                <span class="material-symbols-outlined text-light-primary text-[20px]">description</span>
+                <h2 class="font-headline text-headline-sm text-light-on-surface" data-design-text-token="headline-sm">C. Contract Information</h2>
+              </header>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-md">
+                <label data-component-id="select-native" data-component-type="select" data-component-variant="native" class="flex flex-col gap-xs">
+                  <span class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">Contract</span>
+                  <select name="contract" class="w-full rounded border border-light-outline-variant bg-light-surface-container-lowest px-3 py-2.5 font-body text-body-md text-light-on-surface focus:border-light-primary focus:ring-2 focus:ring-light-primary/20 focus:outline-none">
+                    <option value="" selected disabled>Select Contract</option>
+                    <option value="Month-to-month">Month-to-month</option>
+                    <option value="One year">One year</option>
+                    <option value="Two year">Two year</option>
+                  </select>
+                </label>
+
+                <label data-component-id="select-native" data-component-type="select" data-component-variant="native" class="flex flex-col gap-xs">
+                  <span class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">Paperless Billing</span>
+                  <select name="paperlessBilling" class="w-full rounded border border-light-outline-variant bg-light-surface-container-lowest px-3 py-2.5 font-body text-body-md text-light-on-surface focus:border-light-primary focus:ring-2 focus:ring-light-primary/20 focus:outline-none">
+                    <option value="" selected disabled>Select Paperless Billing</option>
+                    <option value="Yes">Yes</option>
+                    <option value="No">No</option>
+                  </select>
+                </label>
+
+                <label data-component-id="select-native" data-component-type="select" data-component-variant="native" class="flex flex-col gap-xs sm:col-span-2">
+                  <span class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">Payment Method</span>
+                  <select name="paymentMethod" class="w-full rounded border border-light-outline-variant bg-light-surface-container-lowest px-3 py-2.5 font-body text-body-md text-light-on-surface focus:border-light-primary focus:ring-2 focus:ring-light-primary/20 focus:outline-none">
+                    <option value="" selected disabled>Select Payment Method</option>
+                    <option value="Electronic check">Electronic check</option>
+                    <option value="Mailed check">Mailed check</option>
+                    <option value="Bank transfer (automatic)">Bank transfer (automatic)</option>
+                    <option value="Credit card (automatic)">Credit card (automatic)</option>
+                  </select>
+                </label>
+              </div>
+            </section>
+
+            <!-- Section D: Billing Information -->
+            <section class="bg-light-surface-container-lowest rounded-md border border-light-outline-variant/60 p-lg shadow-sm flex flex-col gap-md">
+              <header class="flex items-center gap-sm pb-sm border-b border-light-outline-variant/40">
+                <span class="material-symbols-outlined text-light-primary text-[20px]">payments</span>
+                <h2 class="font-headline text-headline-sm text-light-on-surface" data-design-text-token="headline-sm">D. Billing Information</h2>
+              </header>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-md">
+                <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-xs">
+                  <span class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">Monthly Charges ($)</span>
+                  <input type="number" name="monthlyCharges" step="0.01" min="0" placeholder="Enter monthly charges" class="w-full rounded border border-light-outline-variant bg-light-surface-container-lowest px-3 py-2.5 font-body text-body-md text-light-on-surface tabular-nums focus:border-light-primary focus:ring-2 focus:ring-light-primary/20 focus:outline-none">
+                </label>
+
+                <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-xs">
+                  <span class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">Total Charges ($)</span>
+                  <input type="number" name="totalCharges" step="0.01" min="0" placeholder="Enter total charges" class="w-full rounded border border-light-outline-variant bg-light-surface-container-lowest px-3 py-2.5 font-body text-body-md text-light-on-surface tabular-nums focus:border-light-primary focus:ring-2 focus:ring-light-primary/20 focus:outline-none">
+                </label>
+              </div>
+            </section>
+
+            <!-- Form Actions -->
+            <div class="flex flex-wrap items-center gap-md">
+              <label class="inline-flex items-center gap-2 font-label text-label-md text-light-on-surface">
+                <input type="checkbox" name="save_prediction" value="yes" class="rounded border-light-outline-variant text-light-primary focus:ring-light-primary">
+                Save this prediction to history
+              </label>
+
+              <button type="submit" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center gap-sm px-xl py-3 rounded bg-light-primary text-light-on-primary shadow-sm hover:bg-light-primary-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-royal focus-visible:ring-offset-2 transition-colors duration-state-change">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">online_prediction</span>
+                <span class="font-label text-label-lg" data-design-text-token="label-lg">Predict Churn</span>
+              </button>
+
+              <button type="reset" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center justify-center gap-sm px-lg py-3 rounded bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant hover:bg-light-surface-container-low focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-royal focus-visible:ring-offset-2 transition-colors duration-state-change">
+                <span class="font-label text-label-lg" data-design-text-token="label-lg">Reset Form</span>
+              </button>
+            </div>
+          </form>
+
+          <!-- Dedicated Prediction Results Section -->
+          <aside aria-label="Prediction Results" class="xl:col-span-5 flex flex-col gap-lg xl:sticky xl:top-lg">
+
+            <!-- Main Probability & Classification Card -->
+            <section class="bg-light-surface-container-lowest rounded-lg border border-light-outline-variant/60 p-lg shadow-sm flex flex-col gap-lg">
+              <header class="flex items-center justify-between gap-sm pb-sm border-b border-light-outline-variant/40">
+                <div>
+                  <h2 class="font-headline text-headline-sm text-light-on-surface" data-design-text-token="headline-sm">Prediction Results</h2>
+                  <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">UI preview state — connects to Python Joblib pipeline</p>
+                </div>
+                <button type="button" id="toggle-preview-btn" class="px-2.5 py-1 rounded bg-light-surface-container-low border border-light-outline-variant font-label text-label-md text-light-on-surface-variant hover:text-light-on-surface transition-colors">
+                  <span data-design-text-token="label-md">Preview Low Risk</span>
+                </button>
+              </header>
+
+              <!-- Circular Probability Gauge -->
+              <div class="flex flex-col items-center justify-center gap-md py-sm">
+                <div class="relative w-44 h-44 flex items-center justify-center">
+                  <svg class="w-full h-full -rotate-90" viewBox="0 0 160 160" aria-hidden="true">
+                    <circle cx="80" cy="80" r="66" fill="none" stroke="#ECEDF9" stroke-width="14"></circle>
+                    <circle id="gauge-ring" cx="80" cy="80" r="66" fill="none" stroke="#BA1A1A" stroke-width="14" stroke-linecap="round" stroke-dasharray="414.69" stroke-dashoffset="114.45"></circle>
+                  </svg>
+                  <div class="absolute inset-0 flex flex-col items-center justify-center text-center">
+                    <span id="prob-value" class="font-headline text-display-lg text-light-error tabular-nums" data-design-text-token="display-lg">72.4%</span>
+                    <span class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Churn Probability</span>
+                  </div>
+                </div>
+
+                <!-- Classification Pill -->
+                <div id="classification-badge" class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-light-error-container text-light-on-error-container">
+                  <span id="classification-dot" class="w-2 h-2 rounded-full bg-light-error" aria-hidden="true"></span>
+                  <span id="classification-text" class="font-label text-label-lg" data-design-text-token="label-lg">Likely to Churn</span>
+                </div>
+              </div>
+
+              <!-- Decision Threshold Row -->
+              <div class="rounded bg-light-surface-container-low px-md py-3 flex items-center justify-between border border-light-outline-variant/40">
+                <span class="font-label text-label-md text-light-on-surface-variant" data-design-text-token="label-md">Model Decision Threshold</span>
+                <span class="font-mono text-mono-md text-light-on-surface tabular-nums" data-design-text-token="mono-md">0.56 (56.0%)</span>
+              </div>
+
+              <!-- Required Explanation -->
+              <div class="rounded bg-warning-container/60 border border-warning/20 px-md py-3 flex items-start gap-sm">
+                <span class="material-symbols-outlined text-[18px] text-on-warning-container shrink-0 mt-0.5">info</span>
+                <p class="font-body text-body-sm text-on-warning-container text-pretty" data-design-text-token="body-sm">
+                  This result is a machine learning estimate, not a guarantee of future customer behavior.
+                </p>
+              </div>
+            </section>
+
+            <!-- Customer Summary Card -->
+            <section class="bg-light-surface-container-lowest rounded-md border border-light-outline-variant/60 p-lg shadow-sm flex flex-col gap-md">
+              <header class="flex items-center justify-between pb-sm border-b border-light-outline-variant/40">
+                <h3 class="font-headline text-headline-sm text-light-on-surface" data-design-text-token="headline-sm">Customer Summary</h3>
+                <span class="font-mono text-mono-sm text-light-on-surface-variant" data-design-text-token="mono-sm">INPUT PROFILE</span>
+              </header>
+              <dl class="grid grid-cols-2 gap-x-md gap-y-sm">
+                <div class="flex flex-col">
+                  <dt class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Demographics</dt>
+                  <dd id="sum-demo" class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">Female, Non-Senior</dd>
+                </div>
+                <div class="flex flex-col">
+                  <dt class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Tenure</dt>
+                  <dd id="sum-tenure" class="font-label text-label-md text-light-on-surface tabular-nums" data-design-text-token="label-md">4 months</dd>
+                </div>
+                <div class="flex flex-col">
+                  <dt class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Internet Service</dt>
+                  <dd id="sum-internet" class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">Fiber optic</dd>
+                </div>
+                <div class="flex flex-col">
+                  <dt class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Contract</dt>
+                  <dd id="sum-contract" class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">Month-to-month</dd>
+                </div>
+                <div class="flex flex-col">
+                  <dt class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Payment Method</dt>
+                  <dd id="sum-payment" class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">Electronic check</dd>
+                </div>
+                <div class="flex flex-col">
+                  <dt class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Monthly / Total</dt>
+                  <dd id="sum-charges" class="font-label text-label-md text-light-on-surface tabular-nums" data-design-text-token="label-md">$89.50 / $358.00</dd>
+                </div>
+              </dl>
+            </section>
+
+          </aside>
+
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script>
+    const btn = document.getElementById('mobile-menu-btn');
+    const sidebar = document.getElementById('sidebar');
+    if (btn && sidebar) {
+      btn.addEventListener('click', () => {
+        sidebar.classList.toggle('hidden');
+        sidebar.classList.toggle('flex');
+      });
+    }
+
+    const form = document.getElementById('churn-form');
+    const toggleBtn = document.getElementById('toggle-preview-btn');
+    let isHighRiskPreview = true;
+
+    function updateSummaryFromForm() {
+      const fd = new FormData(form);
+      const gender = fd.get('gender');
+      const senior = fd.get('seniorCitizen') === 'Yes' ? 'Senior' : 'Non-Senior';
+      document.getElementById('sum-demo').textContent = `${gender}, ${senior}`;
+      document.getElementById('sum-tenure').textContent = `${fd.get('tenure') || 0} months`;
+      document.getElementById('sum-internet').textContent = fd.get('internetService');
+      document.getElementById('sum-contract').textContent = fd.get('contract');
+      document.getElementById('sum-payment').textContent = fd.get('paymentMethod');
+      const mc = Number(fd.get('monthlyCharges') || 0).toFixed(2);
+      const tc = Number(fd.get('totalCharges') || 0).toFixed(2);
+      document.getElementById('sum-charges').textContent = `$${mc} / $${tc}`;
+    }
+
+    function setPreviewState(highRisk) {
+      isHighRiskPreview = highRisk;
+      const ring = document.getElementById('gauge-ring');
+      const probEl = document.getElementById('prob-value');
+      const badge = document.getElementById('classification-badge');
+      const dot = document.getElementById('classification-dot');
+      const text = document.getElementById('classification-text');
+      const circumference = 414.69;
+
+      if (highRisk) {
+        const pct = 72.4;
+        ring.setAttribute('stroke', '#BA1A1A');
+        ring.setAttribute('stroke-dashoffset', (circumference * (1 - pct / 100)).toFixed(2));
+        probEl.textContent = '72.4%';
+        probEl.className = 'font-headline text-display-lg text-light-error tabular-nums';
+        badge.className = 'inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-light-error-container text-light-on-error-container';
+        dot.className = 'w-2 h-2 rounded-full bg-light-error';
+        text.textContent = 'Likely to Churn';
+        toggleBtn.querySelector('span').textContent = 'Preview Low Risk';
+      } else {
+        const pct = 18.6;
+        ring.setAttribute('stroke', '#15803D');
+        ring.setAttribute('stroke-dashoffset', (circumference * (1 - pct / 100)).toFixed(2));
+        probEl.textContent = '18.6%';
+        probEl.className = 'font-headline text-display-lg text-success tabular-nums';
+        badge.className = 'inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-success-container text-on-success-container';
+        dot.className = 'w-2 h-2 rounded-full bg-success';
+        text.textContent = 'Likely to Stay';
+        toggleBtn.querySelector('span').textContent = 'Preview High Risk';
+      }
+    }
+
+    if (form) {
+      form.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        updateSummaryFromForm();
+        const submitButton = form.querySelector('button[type="submit"]');
+        const originalButtonText = submitButton ? submitButton.innerText : '';
+        if (submitButton) { submitButton.disabled = true; submitButton.innerText = 'Predicting...'; }
+        try {
+          const response = await fetch('/api/predict', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(Object.fromEntries(new FormData(form)))
+          });
+          const result = await response.json();
+          if (!response.ok) throw new Error(result.error || 'Prediction failed.');
+          const pct = result.probability * 100;
+          const circumference = 414.69;
+          const ring = document.getElementById('gauge-ring');
+          const probEl = document.getElementById('prob-value');
+          const badge = document.getElementById('classification-badge');
+          const dot = document.getElementById('classification-dot');
+          const label = document.getElementById('classification-text');
+          ring.setAttribute('stroke', result.prediction === 1 ? '#BA1A1A' : '#15803D');
+          ring.setAttribute('stroke-dashoffset', (circumference * (1 - pct / 100)).toFixed(2));
+          probEl.textContent = pct.toFixed(2) + '%';
+          probEl.className = result.prediction === 1
+            ? 'font-headline text-display-lg text-light-error tabular-nums'
+            : 'font-headline text-display-lg text-success tabular-nums';
+          badge.className = result.prediction === 1
+            ? 'inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-light-error-container text-light-on-error-container'
+            : 'inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-success-container text-on-success-container';
+          dot.className = result.prediction === 1 ? 'w-2 h-2 rounded-full bg-light-error' : 'w-2 h-2 rounded-full bg-success';
+          label.textContent = result.prediction === 1 ? 'Likely to Churn' : 'Likely to Stay';
+          const thresholdNote = document.querySelector('[data-prediction-message]');
+          if (thresholdNote) thresholdNote.textContent = `Decision threshold: ${(result.threshold * 100).toFixed(0)}%. ${result.prediction === 1 ? 'This customer is above the churn threshold.' : 'This customer is below the churn threshold.'}`;
+        } catch (error) {
+          alert(error.message);
+        } finally {
+          if (submitButton) { submitButton.disabled = false; submitButton.innerText = originalButtonText || 'Predict Churn'; }
+        }
+      });
+      form.addEventListener('reset', () => {
+        setTimeout(updateSummaryFromForm, 0);
+      });
+    }
+    if (toggleBtn) {
+      toggleBtn.addEventListener('click', () => {
+        alert('Preview mode is disabled while using live model predictions.');
+      });
+    }
+  </script>
+
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+
+    const form = document.getElementById("prediction-form") || document.getElementById("churn-form");
+
+    if (form) {
+        form.reset();
+
+        // Clear numeric input fields
+        form.querySelectorAll('input[type="number"], input[type="text"]')
+            .forEach(input => {
+                input.value = "";
+            });
+    }
+
+});
+</script>
+
+</body></html>

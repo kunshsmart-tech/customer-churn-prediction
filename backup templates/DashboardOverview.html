@@ -1,0 +1,454 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard Overview — ChurnGuard AI</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="2457d1c4a1b63107===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'navy': '#0F172A',
+        'on-navy': '#FFFFFF',
+        'navy-muted': '#1E293B',
+        'on-navy-muted': '#CBD5E1',
+        'royal': '#1D4ED8',
+        'on-royal': '#FFFFFF',
+        'purple-accent': '#6D28D9',
+        'on-purple-accent': '#FFFFFF',
+        'purple-tint': '#F3EEFF',
+        'on-purple-tint': '#464364',
+        'success': '#15803D',
+        'on-success': '#FFFFFF',
+        'success-container': '#DCFCE7',
+        'on-success-container': '#14532D',
+        'warning': '#C2410C',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FFEDD5',
+        'on-warning-container': '#7C2D12',
+        'light-primary': '#004369',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#005B8D',
+        'light-on-primary-container': '#A1D1FF',
+        'light-secondary': '#5D5B7D',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#DAD6FE',
+        'light-on-secondary-container': '#5E5B7E',
+        'light-tertiary': '#633300',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#844703',
+        'light-on-tertiary-container': '#FFBF8D',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#FAF8FF',
+        'light-on-background': '#191B23',
+        'light-surface': '#FAF8FF',
+        'light-surface-dim': '#D8D9E5',
+        'light-surface-bright': '#FAF8FF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F2F3FE',
+        'light-surface-container': '#ECEDF9',
+        'light-surface-container-high': '#E7E7F3',
+        'light-surface-container-highest': '#E1E2ED',
+        'light-on-surface': '#191B23',
+        'light-surface-variant': '#DDE3EC',
+        'light-on-surface-variant': '#41474F',
+        'light-outline': '#717880',
+        'light-outline-variant': '#C0C7D0',
+        'light-inverse-surface': '#2E3039',
+        'light-inverse-on-surface': '#EFF0FC',
+        'light-inverse-primary': '#95CCFF',
+        'light-shadow': '#000000',
+        'light-scrim': '#000000',
+        'dark-primary': '#95CCFF',
+        'dark-on-primary': '#003352',
+        'dark-primary-container': '#005B8D',
+        'dark-on-primary-container': '#A1D1FF',
+        'dark-secondary': '#C6C2EA',
+        'dark-on-secondary': '#2F2D4C',
+        'dark-secondary-container': '#4A4869',
+        'dark-on-secondary-container': '#BCB8DF',
+        'dark-tertiary': '#FFB77C',
+        'dark-on-tertiary': '#4D2600',
+        'dark-tertiary-container': '#844703',
+        'dark-on-tertiary-container': '#FFBF8D',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#11131B',
+        'dark-on-background': '#E1E2ED',
+        'dark-surface': '#11131B',
+        'dark-surface-dim': '#11131B',
+        'dark-surface-bright': '#363942',
+        'dark-surface-container-lowest': '#0B0E16',
+        'dark-surface-container-low': '#191B23',
+        'dark-surface-container': '#1D1F28',
+        'dark-surface-container-high': '#272A32',
+        'dark-surface-container-highest': '#32343D',
+        'dark-on-surface': '#E1E2ED',
+        'dark-surface-variant': '#41474F',
+        'dark-on-surface-variant': '#C0C7D0',
+        'dark-outline': '#8B919A',
+        'dark-outline-variant': '#41474F',
+        'dark-inverse-surface': '#E1E2ED',
+        'dark-inverse-on-surface': '#2E3039',
+        'dark-inverse-primary': '#156395',
+        'dark-shadow': '#000000',
+        'dark-scrim': '#000000',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '16px',
+        'lg': '24px',
+        'xl': '32px',
+        '2xl': '48px',
+      },
+      fontFamily: {
+        'display': ['"Mulish"', 'sans-serif'],
+        'headline': ['"Mulish"', 'sans-serif'],
+        'title': ['"Encode Sans"', 'sans-serif'],
+        'body': ['"Encode Sans"', 'sans-serif'],
+        'label': ['"Encode Sans"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '48px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['30px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.15px', fontWeight: '700' }],
+        'headline-sm': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '600' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '200ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Encode+Sans:wght@400;500;600;700&amp;family=Mulish:wght@600;700;800&amp;family=Source+Code+Pro:wght@500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-[1024px] flex flex-col lg:flex-row" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Mobile / Tablet Header -->
+    <header class="lg:hidden bg-navy text-on-navy px-md py-3 flex items-center justify-between border-b border-navy-muted sticky top-0 z-30">
+      <div class="flex items-center gap-sm">
+        <div class="w-8 h-8 rounded bg-royal text-on-royal flex items-center justify-center">
+          <span class="material-symbols-outlined text-[20px]">shield_person</span>
+        </div>
+        <span class="font-headline text-headline-sm text-on-navy" data-design-text-token="headline-sm">ChurnGuard AI</span>
+      </div>
+      <button type="button" id="mobile-menu-btn" aria-label="Toggle navigation" class="w-10 h-10 rounded bg-navy-muted text-on-navy flex items-center justify-center">
+        <span class="material-symbols-outlined text-[22px]">menu</span>
+      </button>
+    </header>
+
+    <!-- Fixed Left Sidebar -->
+    <aside id="sidebar" class="hidden lg:flex w-full lg:w-[260px] shrink-0 bg-navy text-on-navy min-h-[1024px] flex-col justify-between border-r border-navy-muted z-20" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div class="p-lg flex flex-col gap-xl">
+        <!-- Brand Logo -->
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-md bg-royal text-on-royal flex items-center justify-center shrink-0 shadow-sm">
+            <span class="material-symbols-outlined text-[24px]">shield_person</span>
+          </div>
+          <div class="flex flex-col">
+            <span class="font-headline text-headline-sm text-on-navy leading-tight" data-design-text-token="headline-sm">ChurnGuard AI</span>
+            <span class="font-body text-body-sm text-on-navy-muted" data-design-text-token="body-sm">Churn Prediction</span>
+          </div>
+        </div>
+
+        <!-- Navigation Links -->
+        <nav aria-label="Main navigation" class="flex flex-col gap-xs">
+          <a href="../dashboard-overview/DashboardOverview.html" class="flex items-center gap-3 px-3 py-2.5 rounded bg-royal text-on-royal font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" style="font-variation-settings: &#39;FILL&#39; 1;">dashboard</span>
+            <span data-design-text-token="label-lg">Dashboard</span>
+          </a>
+          <a href="../predict-churn/PredictChurn.html" class="flex items-center gap-3 px-3 py-2.5 rounded text-on-navy-muted hover:bg-navy-muted hover:text-on-navy font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]">online_prediction</span>
+            <span data-design-text-token="label-lg">Predict Churn</span>
+          </a>
+          <a href="../customer-analytics/CustomerAnalytics.html" class="flex items-center gap-3 px-3 py-2.5 rounded text-on-navy-muted hover:bg-navy-muted hover:text-on-navy font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]">bar_chart</span>
+            <span data-design-text-token="label-lg">Customer Analytics</span>
+          </a>
+          <a href="../prediction-history/PredictionHistory.html" class="flex items-center gap-3 px-3 py-2.5 rounded text-on-navy-muted hover:bg-navy-muted hover:text-on-navy font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]">history</span>
+            <span data-design-text-token="label-lg">Prediction History</span>
+          </a>
+          <a href="../model-information/ModelInformation.html" class="flex items-center gap-3 px-3 py-2.5 rounded text-on-navy-muted hover:bg-navy-muted hover:text-on-navy font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]">neurology</span>
+            <span data-design-text-token="label-lg">Model Information</span>
+          </a>
+          <a href="../settings/Settings.html" class="flex items-center gap-3 px-3 py-2.5 rounded text-on-navy-muted hover:bg-navy-muted hover:text-on-navy font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]">settings</span>
+            <span data-design-text-token="label-lg">Settings</span>
+          </a>
+        </nav>
+      </div>
+
+      <!-- Bottom User Profile -->
+      <div class="p-lg border-t border-navy-muted">
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-full bg-purple-accent text-on-purple-accent flex items-center justify-center shrink-0 font-label text-label-md">
+            <span data-design-text-token="label-md">MA</span>
+          </div>
+          <div class="flex flex-col min-w-0">
+            <span class="font-label text-label-lg text-on-navy" data-design-text-token="label-lg">ML Administrator</span>
+            <span class="font-body text-body-sm text-on-navy-muted" data-design-text-token="body-sm">Retention Ops</span>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Workspace -->
+    <main class="flex-1 min-w-0 p-md sm:p-lg lg:p-xl">
+      <div class="max-w-[1280px] mx-auto flex flex-col gap-lg">
+
+        <!-- Page Header -->
+        <header class="flex flex-col md:flex-row md:items-center md:justify-between gap-md">
+          <div class="flex flex-col gap-xs">
+            <h1 class="font-headline text-headline-lg text-light-on-surface text-balance" data-design-text-token="headline-lg">Welcome to ChurnGuard AI</h1>
+            <p class="font-body text-body-md text-light-on-surface-variant text-pretty" data-design-text-token="body-md">Monitor customer retention and predict churn using machine learning.</p>
+          </div>
+          <div class="flex items-center gap-sm shrink-0">
+            <a href="../predict-churn/PredictChurn.html" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="inline-flex items-center justify-center gap-sm px-lg py-3 rounded bg-light-primary text-light-on-primary shadow-sm hover:bg-light-primary-container transition-colors duration-state-change ease-state-change">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">online_prediction</span>
+              <span class="font-label text-label-lg" data-design-text-token="label-lg">Predict Churn</span>
+            </a>
+          </div>
+        </header>
+
+        <!-- Sample Data Disclaimer Banner -->
+        <div class="rounded-md bg-purple-tint border border-light-secondary-container px-md py-3 flex items-center gap-sm">
+          <span class="material-symbols-outlined text-[20px] text-on-purple-tint shrink-0">info</span>
+          <p class="font-body text-body-sm text-on-purple-tint" data-design-text-token="body-sm">
+            Illustrative sample metrics shown for dashboard layout preview. Connect the Python Joblib Logistic Regression pipeline to display live portfolio statistics.
+          </p>
+        </div>
+
+        <!-- 4 Summary Statistic Cards -->
+        <section aria-label="Summary statistics" class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-md lg:gap-lg items-stretch">
+          <!-- KPI 1 -->
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full bg-light-surface-container-lowest rounded-md border border-light-outline-variant/60 p-lg shadow-sm flex flex-col justify-between gap-md">
+            <header class="flex items-start justify-between gap-sm">
+              <div class="flex flex-col gap-xs">
+                <h2 class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Total Customers Analyzed</h2>
+                <p class="font-headline text-headline-lg text-light-on-surface tabular-nums" data-design-text-token="headline-lg">7,043</p>
+              </div>
+              <div class="w-10 h-10 rounded bg-light-surface-container-low text-light-primary flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined text-[22px]">groups</span>
+              </div>
+            </header>
+            <div class="flex items-center gap-xs">
+              <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-success-container text-on-success-container font-label text-label-md tabular-nums" data-design-text-token="label-md">
+                <span class="material-symbols-outlined text-[14px]">trending_up</span>
+                +4.2%
+              </span>
+              <span class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">sample baseline</span>
+            </div>
+          </article>
+
+          <!-- KPI 2 -->
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full bg-light-surface-container-lowest rounded-md border border-light-outline-variant/60 p-lg shadow-sm flex flex-col justify-between gap-md">
+            <header class="flex items-start justify-between gap-sm">
+              <div class="flex flex-col gap-xs">
+                <h2 class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Customers Likely to Churn</h2>
+                <p class="font-headline text-headline-lg text-light-error tabular-nums" data-design-text-token="headline-lg">1,869</p>
+              </div>
+              <div class="w-10 h-10 rounded bg-light-error-container text-light-on-error-container flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined text-[22px]">person_alert</span>
+              </div>
+            </header>
+            <div class="flex items-center gap-xs">
+              <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-warning-container text-on-warning-container font-label text-label-md tabular-nums" data-design-text-token="label-md">
+                <span class="material-symbols-outlined text-[14px]">trending_down</span>
+                -1.8%
+              </span>
+              <span class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">26.5% sample share</span>
+            </div>
+          </article>
+
+          <!-- KPI 3 -->
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full bg-light-surface-container-lowest rounded-md border border-light-outline-variant/60 p-lg shadow-sm flex flex-col justify-between gap-md">
+            <header class="flex items-start justify-between gap-sm">
+              <div class="flex flex-col gap-xs">
+                <h2 class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Customers Likely to Stay</h2>
+                <p class="font-headline text-headline-lg text-success tabular-nums" data-design-text-token="headline-lg">5,174</p>
+              </div>
+              <div class="w-10 h-10 rounded bg-success-container text-on-success-container flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined text-[22px]">verified_user</span>
+              </div>
+            </header>
+            <div class="flex items-center gap-xs">
+              <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-success-container text-on-success-container font-label text-label-md tabular-nums" data-design-text-token="label-md">
+                <span class="material-symbols-outlined text-[14px]">trending_up</span>
+                +2.6%
+              </span>
+              <span class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">73.5% sample share</span>
+            </div>
+          </article>
+
+          <!-- KPI 4 -->
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full bg-light-surface-container-lowest rounded-md border border-light-outline-variant/60 p-lg shadow-sm flex flex-col justify-between gap-md">
+            <header class="flex items-start justify-between gap-sm">
+              <div class="flex flex-col gap-xs">
+                <h2 class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Average Churn Probability</h2>
+                <p class="font-headline text-headline-lg text-light-on-surface tabular-nums" data-design-text-token="headline-lg">26.5%</p>
+              </div>
+              <div class="w-10 h-10 rounded bg-purple-tint text-purple-accent flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined text-[22px]">percent</span>
+              </div>
+            </header>
+            <div class="flex items-center gap-xs">
+              <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-purple-tint text-on-purple-tint font-label text-label-md tabular-nums" data-design-text-token="label-md">
+                <span class="material-symbols-outlined text-[14px]">tune</span>
+                Threshold 0.56
+              </span>
+            </div>
+          </article>
+        </section>
+
+        <!-- Secondary Grid: Quick Prediction & Model Summary -->
+        <section class="grid grid-cols-1 lg:grid-cols-12 gap-lg items-stretch">
+          <!-- Recent Illustrative Predictions -->
+          <article class="lg:col-span-8 bg-light-surface-container-lowest rounded-md border border-light-outline-variant/60 p-lg shadow-sm flex flex-col gap-md">
+            <header class="flex items-center justify-between gap-md">
+              <div>
+                <h2 class="font-headline text-headline-sm text-light-on-surface" data-design-text-token="headline-sm">Recent Sample Evaluations</h2>
+                <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Illustrative records demonstrating classification against the 0.56 threshold</p>
+              </div>
+              <a href="../prediction-history/PredictionHistory.html" class="font-label text-label-md text-light-primary hover:underline shrink-0" data-design-text-token="label-md">View All History</a>
+            </header>
+            <div class="overflow-x-auto">
+              <table class="w-full text-left border-collapse">
+                <thead class="bg-light-surface-container-low border-b border-light-outline-variant/60">
+                  <tr>
+                    <th scope="col" class="px-md py-2.5 font-label text-label-md text-light-on-surface-variant"><span data-design-text-token="label-md">Customer ID</span></th>
+                    <th scope="col" class="px-md py-2.5 font-label text-label-md text-light-on-surface-variant"><span data-design-text-token="label-md">Contract</span></th>
+                    <th scope="col" class="px-md py-2.5 font-label text-label-md text-light-on-surface-variant"><span data-design-text-token="label-md">Churn Probability</span></th>
+                    <th scope="col" class="px-md py-2.5 font-label text-label-md text-light-on-surface-variant"><span data-design-text-token="label-md">Prediction Result</span></th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-light-outline-variant/40">
+                  <tr class="hover:bg-light-surface-container-low/50">
+                    <td class="px-md py-3 font-mono text-mono-md text-light-on-surface"><span data-design-text-token="mono-md">CUST-7590</span></td>
+                    <td class="px-md py-3 font-body text-body-md text-light-on-surface-variant"><span data-design-text-token="body-md">Month-to-month</span></td>
+                    <td class="px-md py-3 font-mono text-mono-md text-light-on-surface tabular-nums"><span data-design-text-token="mono-md">78.4%</span></td>
+                    <td class="px-md py-3">
+                      <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-light-error-container text-light-on-error-container font-label text-label-md" data-design-text-token="label-md">Likely to Churn</span>
+                    </td>
+                  </tr>
+                  <tr class="hover:bg-light-surface-container-low/50">
+                    <td class="px-md py-3 font-mono text-mono-md text-light-on-surface"><span data-design-text-token="mono-md">CUST-5575</span></td>
+                    <td class="px-md py-3 font-body text-body-md text-light-on-surface-variant"><span data-design-text-token="body-md">One year</span></td>
+                    <td class="px-md py-3 font-mono text-mono-md text-light-on-surface tabular-nums"><span data-design-text-token="mono-md">19.2%</span></td>
+                    <td class="px-md py-3">
+                      <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-success-container text-on-success-container font-label text-label-md" data-design-text-token="label-md">Likely to Stay</span>
+                    </td>
+                  </tr>
+                  <tr class="hover:bg-light-surface-container-low/50">
+                    <td class="px-md py-3 font-mono text-mono-md text-light-on-surface"><span data-design-text-token="mono-md">CUST-3668</span></td>
+                    <td class="px-md py-3 font-body text-body-md text-light-on-surface-variant"><span data-design-text-token="body-md">Month-to-month</span></td>
+                    <td class="px-md py-3 font-mono text-mono-md text-light-on-surface tabular-nums"><span data-design-text-token="mono-md">64.1%</span></td>
+                    <td class="px-md py-3">
+                      <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-light-error-container text-light-on-error-container font-label text-label-md" data-design-text-token="label-md">Likely to Churn</span>
+                    </td>
+                  </tr>
+                  <tr class="hover:bg-light-surface-container-low/50">
+                    <td class="px-md py-3 font-mono text-mono-md text-light-on-surface"><span data-design-text-token="mono-md">CUST-9237</span></td>
+                    <td class="px-md py-3 font-body text-body-md text-light-on-surface-variant"><span data-design-text-token="body-md">Two year</span></td>
+                    <td class="px-md py-3 font-mono text-mono-md text-light-on-surface tabular-nums"><span data-design-text-token="mono-md">8.5%</span></td>
+                    <td class="px-md py-3">
+                      <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-success-container text-on-success-container font-label text-label-md" data-design-text-token="label-md">Likely to Stay</span>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </article>
+
+          <!-- Model Snapshot Card -->
+          <article class="lg:col-span-4 bg-light-surface-container-lowest rounded-md border border-light-outline-variant/60 p-lg shadow-sm flex flex-col justify-between gap-md">
+            <div class="flex flex-col gap-md">
+              <header class="flex items-center justify-between">
+                <h2 class="font-headline text-headline-sm text-light-on-surface" data-design-text-token="headline-sm">Active Model Profile</h2>
+                <span class="px-2.5 py-0.5 rounded-full bg-purple-tint text-on-purple-tint font-label text-label-md" data-design-text-token="label-md">Joblib Ready</span>
+              </header>
+              <dl class="flex flex-col gap-sm divide-y divide-light-outline-variant/40">
+                <div class="flex items-center justify-between pt-1">
+                  <dt class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Algorithm</dt>
+                  <dd class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">Logistic Regression</dd>
+                </div>
+                <div class="flex items-center justify-between pt-sm">
+                  <dt class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Decision Threshold</dt>
+                  <dd class="font-mono text-mono-md text-light-primary tabular-nums" data-design-text-token="mono-md">0.56</dd>
+                </div>
+                <div class="flex items-center justify-between pt-sm">
+                  <dt class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">ROC-AUC Score</dt>
+                  <dd class="font-mono text-mono-md text-light-on-surface tabular-nums" data-design-text-token="mono-md">0.835</dd>
+                </div>
+                <div class="flex items-center justify-between pt-sm">
+                  <dt class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Recall / Accuracy</dt>
+                  <dd class="font-mono text-mono-md text-light-on-surface tabular-nums" data-design-text-token="mono-md">74.87% / 75.55%</dd>
+                </div>
+              </dl>
+            </div>
+            <a href="../model-information/ModelInformation.html" class="w-full inline-flex items-center justify-center gap-xs px-md py-2.5 rounded border border-light-outline-variant bg-light-surface-container-low text-light-on-surface hover:bg-light-surface-container font-label text-label-md transition-colors duration-state-change">
+              <span data-design-text-token="label-md">Inspect Full Model Metrics</span>
+              <span class="material-symbols-outlined text-[16px]">arrow_forward</span>
+            </a>
+          </article>
+        </section>
+
+      </div>
+    </main>
+  </div>
+
+  <script>
+    const btn = document.getElementById('mobile-menu-btn');
+    const sidebar = document.getElementById('sidebar');
+    if (btn && sidebar) {
+      btn.addEventListener('click', () => {
+        sidebar.classList.toggle('hidden');
+        sidebar.classList.toggle('flex');
+      });
+    }
+  </script>
+
+
+</body></html>
