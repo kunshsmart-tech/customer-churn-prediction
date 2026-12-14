@@ -1,0 +1,19 @@
+# Python & Virtual Environments
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Local SQLite Databases
+*.db
+*.sqlite3
+
+# Local Runtime Config
+settings.json
+
+# IDE & OS Files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

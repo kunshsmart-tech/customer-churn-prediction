@@ -1,0 +1,4 @@
+{
+    "api_endpoint": "/api/predict",
+    "threshold": 0.56
+}
